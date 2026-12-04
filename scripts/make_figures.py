@@ -93,7 +93,7 @@ def fig_qos_trace():
         g = R[R.controller == ctrl]
         ax.plot(g["round"], g.latency_ms / 1000, color=col, ls=ls, lw=lw, label=lab, zorder=3)
     ev = R[(R.controller == "event")]
-    offs = {"detect": (10, 6.05), "switch": (10, 6.45)}
+    offs = {"detect": (10, 6.2), "switch": (10, 7.0)}
     for _, r in ev[ev.event.str.contains("detect|switch", na=False)].iterrows():
         tag = "switch (incl. overhead)" if "switch" in r.event else "violation detected"
         key = "switch" if "switch" in r.event else "detect"
@@ -101,7 +101,7 @@ def fig_qos_trace():
                     fontsize=6, color=INK, va="center", arrowprops=dict(arrowstyle="-", lw=0.5, color=INK2))
     ax.axhline(SLA_MS / 1000, color=INK, lw=0.8, ls="--", zorder=2)
     ax.text(1, SLA_MS / 1000 + 0.05, "SLA", fontsize=6.5, color=INK, va="bottom")
-    ax.set_xlim(0, 99); ax.set_ylim(4.4, 7.3)
+    ax.set_xlim(0, 99); ax.set_ylim(4.4, 8.6)
     ax.set_xlabel("FL round"); ax.set_ylabel("Round latency [s]")
     ax.grid(axis="y", color=GRID, lw=0.5, zorder=0)
     ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.2), frameon=False,

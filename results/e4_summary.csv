@@ -1,10 +1,10 @@
 scenario,controller,violations,switches,detection_round,switch_round,recovery_round,switch_overhead_ms,total_time_s,declined,final_config
 S1 persistent,none,70,0,,,,0.0,522.2648946711578,False,CF
-S1 persistent,naive,1,1,,31.0,31.0,1915.842252341417,496.15584416870996,False,CF
-S1 persistent,event,3,1,32.0,33.0,33.0,1746.6127924030175,494.97654707617323,False,CF
+S1 persistent,naive,1,1,,31.0,31.0,2749.7334944187846,495.57233032624123,False,CF+EMUF
+S1 persistent,event,3,1,32.0,33.0,33.0,1912.8416371756557,496.9825456271601,False,CF
 S2 transient,none,2,0,,,,0.0,471.0848965292646,False,CF
-S2 transient,naive,1,1,,31.0,31.0,1915.842252341417,496.15584416870996,False,CF
+S2 transient,naive,1,1,,31.0,31.0,2749.7334944187846,495.57233032624123,False,CF+EMUF
 S2 transient,event,2,0,,,,0.0,471.0848965292646,False,CF
 S3 late,none,5,0,,,,0.0,473.29288292468766,False,CF
-S3 late,naive,1,1,,96.0,96.0,1917.9793364734023,473.61551397192767,False,CF
+S3 late,naive,1,1,,96.0,96.0,2171.468561879771,473.9864854034091,False,CF+EMUF
 S3 late,event,5,0,97.0,,,0.0,473.29288292468766,True,CF

@@ -21,7 +21,9 @@ Comm     = sum over transfers of MB * (number of links crossed)
 Privacy  P = 100 * (1 - X / X_max), with cumulative exposure
            X = sum_f  sensitivity(input type of f) * pi_f * exposure(layer of f)
            pi_f = prf_exposure_factor for update data processed after PrF, else 1;
-           X_max = same workflow with every function in the Cloud and no PrF.
+           X_max = largest exposure of any candidate configuration (common
+           reference for all workflows, so that scores are comparable and lie
+           in [0, 100]; computed by privacy_reference()).
 Accuracy A = base_accuracy + sum of accuracy_delta of selected LFaaS functions
            (illustrative proxy, not a trained-model measurement).
 
@@ -212,7 +214,7 @@ def evaluate(workflow, placements, p, tables=None, profile=None):
         add(serve, np.zeros(len(pl), dtype=int), res)
 
     X = (profile["w_priv"][None, :] * Ex[pl]).sum(axis=1)
-    X_max = (profile["w_priv_max"] * Ex[3]).sum()
+    X_max = privacy_reference(p)
     privacy = 100.0 * (1.0 - X / X_max)
 
     out = {
@@ -227,6 +229,30 @@ def evaluate(workflow, placements, p, tables=None, profile=None):
     if single:
         out = {k: float(v[0]) for k, v in out.items()}
     return out
+
+
+_PRIV_REF = {}
+
+
+def privacy_reference(p):
+    """Largest cumulative exposure over all candidate configurations.
+
+    X is linear in the per-function layer exposure, so for each LFaaS subset
+    the maximum is reached with every function at its most exposed allowed
+    layer; the reference is the maximum over all subsets. Cached per
+    parameter set."""
+    key = (tuple(p["layer_exposure"]), tuple(sorted(p["data_sensitivity"].items())),
+           p["prf_exposure_factor"], tuple((f, tuple(v)) for f, v in sorted(p["allowed_layers"].items())))
+    if key not in _PRIV_REF:
+        Ex = np.asarray(p["layer_exposure"])
+        best = 0.0
+        for sel in all_subsets():
+            wf = build_workflow(sel)
+            prof = workflow_profile(wf, p)
+            top = np.array([max(Ex[l] for l in p["allowed_layers"][f]) for f in wf])
+            best = max(best, float((prof["w_priv"] * top).sum()))
+        _PRIV_REF[key] = best
+    return _PRIV_REF[key]
 
 
 def feasible_placements(workflow, p):

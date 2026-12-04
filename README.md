@@ -88,7 +88,7 @@ LFaaS function effects:
 
 - **Latency** *L* [ms]: Σ 10 · demand / compute score + Σ over crossed links (delay + 8000 · MB / bandwidth).
 - **Energy** *E*: Σ energy coefficient · demand + Σ over crossed links Tx energy · MB.
-- **Privacy score** *P* = 100 · (1 − *X* / *X*max), with cumulative exposure *X* = Σ over functions *s*(input data type) · π · *e*(layer). Here *s* is the data sensitivity (raw 1.0, features 0.7, activations 0.6, update 0.5, model 0.1, inference 0.1), π = 0.2 for update data processed after PrF and 1 otherwise, *e* is the layer exposure above, and *X*max is the same workflow with all functions in the Cloud and no PrF.
+- **Privacy score** *P* = 100 · (1 − *X* / *X*max), with cumulative exposure *X* = Σ over functions *s*(input data type) · π · *e*(layer). Here *s* is the data sensitivity (raw 1.0, features 0.7, activations 0.6, update 0.5, model 0.1, inference 0.1), π = 0.2 for update data processed after PrF and 1 otherwise, *e* is the layer exposure above, and *X*max is the largest exposure of any candidate configuration (a common reference, so that scores are comparable across workflows and lie in [0, 100]).
 - **Accuracy proxy** *A* = 85 + Σ accuracy changes of the selected LFaaS functions.
 
 ### Cost (Eq. 1 of the paper)

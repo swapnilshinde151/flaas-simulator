@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{Intent-driven workflows selected by the orchestrator (nominal network state). Changes are relative to Static FL ($P=64$, $A=85$). Aggregation: layer of DCF/GMUF (D: device, LE/RE: local/regional edge, C: cloud). Gap: joint-cost gap to Exhaustive-Optimal.}
+\caption{Intent-driven workflows selected by the orchestrator (nominal network state). Changes are relative to Static FL ($P=69$, $A=85$). Aggregation: layer of DCF/GMUF (D: device, LE/RE: local/regional edge, C: cloud). Gap: joint-cost gap to Exhaustive-Optimal.}
 \label{tab:intents}
 \setlength{\tabcolsep}{2.5pt}
 \footnotesize
@@ -8,10 +8,10 @@
 \hline
 Intent & LFaaS & Aggr. & $\Delta L$ & $\Delta E$ & $P$ & $A$ & Gap \\
 \hline
-Latency-Critical & CF+EMUF & LE/RE & -39\% & -2\% & 76 & 84.8 & 1\% \\
-Privacy-Aware & CF+EMUF+PrF & LE/RE & -36\% & +10\% & 88 & 83.3 & 0\% \\
-Energy-Constrained & CF+SLF & RE/RE & -9\% & -21\% & 69 & 84.8 & 0\% \\
-Hybrid (latency-critical, $A\geq85$) & SLF & RE/RE & -6\% & -19\% & 70 & 85.0 & 0\% \\
+Latency-Critical & CF & RE/RE & -39\% & -4\% & 76 & 84.8 & 0\% \\
+Privacy-Aware & CF+PrF & LE/RE & -36\% & +9\% & 87 & 83.3 & 0\% \\
+Energy-Constrained & CF+SLF & C/C & -5\% & -24\% & 59 & 84.8 & 0\% \\
+Hybrid (latency-critical, $A\geq85$) & SLF & RE/RE & -6\% & -23\% & 64 & 85.0 & 0\% \\
 \hline
 \end{tabular}
 \end{table}

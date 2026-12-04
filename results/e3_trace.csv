@@ -1,10 +1,10 @@
 step,value
 Intent,Latency-critical XR training: minimize end-to-end FL latency
-Constraints,"L <= 6147 ms (0.8 x Static), E <= 66.0 (1.1 x Static), P >= 63.8 (Static)"
+Constraints,"L <= 6147 ms (0.8 x Static), E <= 66.0 (1.1 x Static), P >= 69.3 (Static)"
 "Weights (wL,wE,wP,wA)","(0.6, 0.15, 0.1, 0.15)"
-Feasible set,369 of 933120 configurations (0.04%)
+Feasible set,234 of 933120 configurations (0.03%)
 Selected functions,CF
 Placement,"DAF:Device, DPrF:Device, DLF:Device, CF:Device, DPsF:Device, DCF:Regional Edge, GMUF:Regional Edge, MIF:Regional Edge"
-KPIs (orchestrator),"L=4697 ms, E=57.5, P=74.3, A=84.8"
-KPIs (Static FL),"L=7684 ms, E=60.0, P=63.8, A=85.0"
+KPIs (orchestrator),"L=4697 ms, E=57.5, P=75.6, A=84.8"
+KPIs (Static FL),"L=7684 ms, E=60.0, P=69.3, A=85.0"
 Constraints met,True
