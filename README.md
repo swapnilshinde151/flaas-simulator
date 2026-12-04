@@ -148,7 +148,7 @@ The switching cost for each added or moved function is 500 ms instantiation plus
 
 FedAvg on the scikit-learn digits dataset: 10 clients, Dirichlet(0.5) label split, MLP, 60 rounds, 8 seeds.
 
-- **CF**: 8- to 2-bit stochastic quantization costs at most 0.19 points, giving the value −0.2.
+- **CF**: 8- to 2-bit stochastic quantization changes accuracy by −0.01 to +0.03 points, within the seed-to-seed variation; −0.2 is kept as a conservative value.
 - **PrF**: DP-FedAvg with clipping 1.0 and noise multiplier 0.35 costs 1.46 ± 0.73 points, giving the value −1.5. No formal privacy budget is claimed for this setting.
 
 To repeat the check on MNIST, run `run_step("e8", DATASET="mnist")` in the notebook (downloads about 15 MB once). If the measured changes differ, update `accuracy_delta` in `params.py` and rerun all steps.

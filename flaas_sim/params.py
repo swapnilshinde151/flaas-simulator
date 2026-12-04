@@ -49,7 +49,8 @@ DEFAULT_PARAMS = {
         "TLF":  {"compute": 4.0, "size_mb": 5.0, "accuracy_delta": 1.0},
         # accuracy_delta of PrF and CF calibrated with the FedAvg sanity check (E8):
         # PrF = DP-FedAvg with noise multiplier 0.35 (measured -1.46 +/- 0.68 pts);
-        # CF  = stochastic quantization, largest measured loss over 8..2 bits (-0.19 pts).
+        # CF  = stochastic quantization, measured change -0.01..+0.03 pts over 8..2 bits;
+        #       -0.2 kept as a conservative value.
         "PrF":  {"compute": 3.0, "size_mb": 0.5, "accuracy_delta": -1.5},  # size: key-exchange overhead (R0 Table II: 6 MB)
         "EMUF": {"compute": 3.0, "size_mb": 8.0, "accuracy_delta": 0.0},
         "CF":   {"compute": 2.0, "size_mb": 3.0, "accuracy_delta": -0.2},
